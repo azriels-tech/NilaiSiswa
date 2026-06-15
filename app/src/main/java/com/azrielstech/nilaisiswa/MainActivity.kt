@@ -97,10 +97,32 @@ fun Greeting( modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
+                val nHarianInt = nilaiHarian.toIntOrNull() ?: 0
+                val nUTSInt = nilaiUTS.toIntOrNull() ?: 0
+                val nUASInt = nilaiUAS.toIntOrNull() ?: 0
 
+                val nilaiRataRata = (nHarianInt + nUTSInt + nUASInt) / 3
+
+                nilaiAkhir = if (nilaiRataRata in 90..100){
+                    "A"
+                } else if (nilaiRataRata in 80..89) {
+                    "B (Baik)"
+                } else if (nilaiRataRata in 70..79) {
+                    "C (Cukup)"
+                } else if (nilaiRataRata in 60..69) {
+                    "D (Kurang)"
+                } else {
+                    "E (Tidak Lulus)"
+                }
             }
         ) {
-            Text("Simpan")
+            Text("Simpan dan Hitung")
+        }
+
+        if (nilaiAkhir.isNotEmpty()){
+            Text(
+                text = "$namaSiswa, Kamu mendapatkan Grade $nilaiAkhir"
+            )
         }
     }
 }

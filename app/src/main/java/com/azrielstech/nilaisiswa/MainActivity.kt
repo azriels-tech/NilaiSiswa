@@ -24,6 +24,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Text
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,18 +50,26 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting( modifier: Modifier = Modifier) {
+    var grade by remember {
+        mutableStateOf("")
+    }
+    var gradeInt = grade.toIntOrNull() ?: 0
+
     var nama by remember {
         mutableStateOf("")
     }
     var Tugas by remember {
         mutableStateOf("")
     }
+    val tugasAsInt = Tugas.toIntOrNull() ?: 0
     var UTS by remember {
         mutableStateOf("")
     }
+    val UTSAsInt = UTS.toIntOrNull() ?: 0
     var UAS by remember {
         mutableStateOf("")
     }
+    val UASAsInt = UAS.toIntOrNull() ?: 0
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -63,7 +78,14 @@ fun Greeting( modifier: Modifier = Modifier) {
     ) {
 
         Text(
-            text = "Aplikasi Nilai Siswa"
+            text = "Aplikasi Nilai Siswa",
+            style = TextStyle(
+                    color = Color.Red,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            fontStyle = FontStyle.Italic,
+            fontFamily = FontFamily.SansSerif
+            )
         )
 
         TextField(
@@ -76,9 +98,9 @@ fun Greeting( modifier: Modifier = Modifier) {
             }
         )
         TextField(
-            value = Tugas,
+            value = tugasAsInt,
             onValueChange = {
-                Tugas = it
+                tugasAsInt = it
             },
             label = {
                 Text("Nama Tugas")
@@ -99,19 +121,16 @@ fun Greeting( modifier: Modifier = Modifier) {
                 UAS = it
             },
             label = {
-                Text("Nilai UTS")
+                Text("Nilai UAS")
             }
         )
 
         Button(
             onClick = {
+
             }
         ) {
             Text("Simpan")
         }
-
-        Text(
-            text = "Nama: $nama"
-        )
     }
 }

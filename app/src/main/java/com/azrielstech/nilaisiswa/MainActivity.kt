@@ -50,26 +50,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting( modifier: Modifier = Modifier) {
-    var grade by remember {
-        mutableStateOf("")
-    }
-    var gradeInt = grade.toIntOrNull() ?: 0
+    var namaSiswa by remember { mutableStateOf("")}
+    var nilaiHarian by remember { mutableStateOf("")}
+    var nilaiUTS by remember { mutableStateOf("")}
+    var nilaiUAS by remember { mutableStateOf("")}
 
-    var nama by remember {
-        mutableStateOf("")
-    }
-    var Tugas by remember {
-        mutableStateOf("")
-    }
-    val tugasAsInt = Tugas.toIntOrNull() ?: 0
-    var UTS by remember {
-        mutableStateOf("")
-    }
-    val UTSAsInt = UTS.toIntOrNull() ?: 0
-    var UAS by remember {
-        mutableStateOf("")
-    }
-    val UASAsInt = UAS.toIntOrNull() ?: 0
+    var nilaiAkhir by remember { mutableStateOf("")}
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -89,40 +75,24 @@ fun Greeting( modifier: Modifier = Modifier) {
         )
 
         TextField(
-            value = nama,
-            onValueChange = {
-                nama = it
-            },
-            label = {
-                Text("Nama Siswa")
-            }
+            value = namaSiswa,
+            onValueChange = { namaSiswa = it },
+            label = { Text("Nama Siswa") }
         )
         TextField(
-            value = tugasAsInt,
-            onValueChange = {
-                tugasAsInt = it
-            },
-            label = {
-                Text("Nama Tugas")
-            }
+            value = nilaiHarian,
+            onValueChange = { nilaiHarian = it },
+            label = { Text("Nilai Harian") }
         )
         TextField(
-            value = UTS,
-            onValueChange = {
-                UTS = it
-            },
-            label = {
-                Text("Nilai UTS")
-            }
+            value = nilaiUTS,
+            onValueChange = { nilaiUTS = it },
+            label = { Text("Nilai UTS") }
         )
         TextField(
-            value = UAS,
-            onValueChange = {
-                UAS = it
-            },
-            label = {
-                Text("Nilai UAS")
-            }
+            value = nilaiUAS,
+            onValueChange = { nilaiUAS = it },
+            label = { Text("Nilai UAS") }
         )
 
         Button(
